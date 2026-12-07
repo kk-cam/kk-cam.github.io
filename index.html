@@ -1,107 +1,90 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Personal Website</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f4f4f9;
-            color: #333;
-        }
-
-        header {
-            background: #243b55;
-            color: white;
-            text-align: center;
-            padding: 60px 20px;
-        }
-
-        nav {
-            background: #141e30;
-            padding: 15px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-        }
-
-        section {
-            max-width: 800px;
-            margin: 30px auto;
-            padding: 25px;
-            background: white;
-            border-radius: 10px;
-        }
-
-        h2 {
-            color: #243b55;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #141e30;
-            color: white;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KK | Computer science at Cambridge</title>
+<meta name="description" content="First-year Computer Science student at Cambridge. Ethical, human-centred technology, hardware, graphics and interfaces.">
+<script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="#top" id="siteName">KK</a>
+  <nav aria-label="Main"><a href="#work">Work and reading</a><a href="#offstage">Off-stage</a><a href="#positions">Positions</a><a href="#contact">Contact</a></nav>
+  <button class="icon" id="themeBtn" aria-label="Switch between light and dark theme" title="Theme (t)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+</header>
 
-    <header>
-        <h1>Hello, I'm Keya!</h1>
-        <p>Welcome to my personal website</p>
-    </header>
+<main id="main">
+<section class="intro" id="top">
+  <h1 class="name" aria-label="KK"><span>K</span><span>K</span></h1>
+  <div class="intro-text">
+    <p class="lede" id="tagline"></p>
+    <p id="bio"></p>
+    <p class="hint">Press <kbd>?</kbd> for keyboard shortcuts.</p>
+  </div>
+</section>
 
-    <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
+<section id="work" class="work" aria-labelledby="workH">
+  <div class="col-head" data-rise>
+    <h2 id="workH">Work and reading</h2>
+    <p>Things I have built, and papers and books I keep returning to.</p>
+    <div class="filters" role="group" aria-label="Filter list"></div>
+  </div>
+  <ul class="cast" id="cast"></ul>
+</section>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>
-            Hi! I'm Keya. I'm interested in technology,
-            creativity and learning new things.
-            This is my personal website where you can learn
-            more about me.
-        </p>
-    </section>
+<section id="offstage" class="off" aria-labelledby="offH">
+  <h2 id="offH" data-rise>Off-stage</h2>
+  <p class="off-intro" data-rise id="offIntro"></p>
+  <div class="plates" id="plates"></div>
+  <dl class="loves" id="loves"></dl>
+</section>
 
-    <section id="projects">
-        <h2>My Projects</h2>
-        <ul>
-            <li>My first website</li>
-            <li>My personal portfolio</li>
-            <li>My latest project</li>
-        </ul>
-    </section>
+<section id="positions" class="stage" aria-labelledby="posH">
+  <div class="stage-text" data-rise>
+    <h2 id="posH">Five positions</h2>
+    <p>Ballet has five basic positions. Press 1 to 5, or tap a button, and the dancer moves to each one.</p>
+    <div class="pos-btns" id="posBtns" role="group" aria-label="Choose a position"></div>
+    <p class="pos-note" id="posNote" aria-live="polite"></p>
+  </div>
+  <svg id="dancer" viewBox="0 0 200 290" role="img" aria-label="Line drawing of a dancer holding the selected ballet position">
+    <g class="fig">
+      <circle cx="100" cy="40" r="15" class="head"/>
+      <line x1="100" y1="58" x2="100" y2="150" class="limb"/>
+      <g class="arm" id="aL"><line x1="100" y1="75" x2="100" y2="145" class="limb"/></g>
+      <g class="arm" id="aR"><line x1="100" y1="75" x2="100" y2="145" class="limb"/></g>
+      <path d="M100 150 L70 188 L130 188 Z" class="skirt"/>
+      <g class="leg" id="lL"><line x1="100" y1="150" x2="100" y2="262" class="limb"/></g>
+      <g class="leg" id="lR"><line x1="100" y1="150" x2="100" y2="262" class="limb"/></g>
+    </g>
+    <line x1="30" y1="266" x2="170" y2="266" class="floor"/>
+  </svg>
+</section>
 
-    <section id="contact">
-        <h2>Contact Me</h2>
-        <p>Email: keyakothari1@gmail.com</p>
-        <p>
-            GitHub:
-            <a href="https://github.com/kk-cam">My GitHub Profile</a>
-        </p>
-        <p>
-            LinkedIn:
-            <a href="https://www.linkedin.com/in/keya-kothari-11242533a/">My LinkedIn Profile</a>
-        </p>
-    </section>
+<section id="contact" class="contact" aria-labelledby="conH">
+  <h2 id="conH" data-rise>Say hello</h2>
+  <p data-rise>I am happy to talk about hardware, graphics, interfaces, ethics in tech, or which ballet to see next.</p>
+  <a class="mail" id="mail" href="#"></a>
+  <ul class="links" id="links"></ul>
+</section>
+</main>
 
-    <footer>
-        <p>© 2026 Keya. All rights reserved.</p>
-    </footer>
+<footer><p>Written by hand in plain HTML, CSS and JavaScript. No trackers, no cookies. Press <kbd>?</kbd> to find the shortcuts.</p></footer>
 
+<div class="now" id="now">
+  <button class="now-tab" id="nowBtn" aria-expanded="false" aria-controls="nowPanel"><span class="pulse" aria-hidden="true"></span>Now <small>(n)</small></button>
+  <div class="now-panel" id="nowPanel" role="region" aria-label="What I am up to right now"><dl id="nowList"></dl><p class="now-date" id="nowDate"></p></div>
+</div>
+
+<dialog id="help"><form method="dialog"><h2>Shortcuts</h2>
+<dl><dt><kbd>t</kbd></dt><dd>Switch theme</dd><dt><kbd>n</kbd></dt><dd>Open or close Now</dd><dt><kbd>1</kbd> to <kbd>5</kbd></dt><dd>Ballet positions</dd><dt><kbd>?</kbd></dt><dd>This list</dd></dl>
+<p>There are a couple of hidden ones too. One involves a famous video game code, and another involves a ballet term.</p>
+<button>Close</button></form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/content.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
