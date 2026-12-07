@@ -162,3 +162,66 @@ body.spot::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:non
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){animation:vt .9s var(--ease)}
 @keyframes vt{from{clip-path:circle(0 at var(--vx) var(--vy))}to{clip-path:circle(150vmax at var(--vx) var(--vy))}}
+
+/* ===== Laptop layout: a fixed programme rail with the dancer, and a calmer main column ===== */
+:root{--rail:250px;--pad:clamp(1.2rem,3.5vw,3.5rem)}
+[data-contrast=high]{--mute:var(--ink);--line:var(--ink);--sea:#0B4A3E}
+[data-theme=dark][data-contrast=high]{--sea:#B9F0DF;--tide:#C6DDFB}
+[data-contrast=high] :focus-visible{outline-width:4px}
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:stretch;gap:var(--s2);padding:var(--s3) var(--s3) var(--s2);border-right:1px solid var(--line);z-index:20}
+.rail .mark{font-size:1.6rem}
+.wing{text-align:center}
+#dancer{width:100%;max-width:190px;max-height:32vh;overflow:visible;margin:0 auto;display:block}
+#dancer .limb,#dancer .head{stroke:var(--ink)}#dancer .skirt{fill:var(--sea)}#dancer .floor{stroke:var(--line)}
+.move{font:italic .95rem/1.35 var(--display);color:var(--mute);min-height:2.7em;margin:.4rem auto 0}
+.rail ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.rail ul a{display:block;padding:.35rem 0 .35rem 1rem;text-decoration:none;border-left:2px solid var(--line);color:var(--mute);transition:color .4s,border-color .4s,padding .4s var(--ease)}
+.rail ul a[aria-current]{color:var(--ink);border-color:var(--sea);padding-left:1.4rem;font-weight:600}
+.rail ul a:hover{color:var(--sea)}
+.rail-foot{margin-top:auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.txt{font:inherit;font-size:.85rem;background:none;color:inherit;border:1px solid var(--line);border-radius:99px;padding:.3rem .8rem;cursor:pointer}
+.txt[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.prog{flex-basis:100%;height:2px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--sea)}
+
+.intro{min-height:84vh;padding:var(--s5) var(--pad) var(--s4)}
+.name{grid-column:1/8;font-size:clamp(7rem,17vw,15rem)}
+.intro-text{grid-column:8/13}
+.lede{font-size:clamp(1.25rem,1.9vw,1.55rem)}
+.work,.contact{padding:var(--s5) var(--pad)}
+.off{padding:var(--s5) var(--pad)}
+.work{grid-template-columns:3fr 8fr}
+.work-main{min-width:0}
+.how{margin-top:var(--s5)}.how h3{font:400 1.5rem var(--display);margin:0 0 var(--s2)}
+.how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--s2) var(--s4);counter-reset:h}
+.how li{counter-increment:h;border-top:1px solid var(--line);padding-top:.6rem;color:var(--mute)}
+.how li::before{content:"Step " counter(h);display:block;font:italic 1rem var(--display);color:var(--sea)}
+.college{grid-template-columns:minmax(0,1fr) minmax(170px,230px);gap:var(--s4);padding:var(--s4) var(--pad)}
+.college h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:var(--s2)}
+.facade-wrap{text-align:center}.facade{max-height:170px;width:100%}
+.arms{width:2.6rem;display:inline-block;margin-top:var(--s2)}
+.mine dt{font-size:1.15rem}.mine{margin:var(--s2) 0 0}
+.plates{margin:var(--s3) 0}
+.now{left:auto;right:clamp(.5rem,2vw,1.5rem)}.now-panel{border-radius:0}
+.curtain{left:var(--rail)}
+footer{padding-bottom:5rem}
+
+/* Binary strip and the interests train */
+.bin{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:.45rem 0;color:var(--mute);font:.8rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.25em}
+.bin span{display:inline-block;animation:slide 90s linear infinite}
+.train{overflow:hidden;padding:var(--s2) 0 1.1rem;border-top:1px solid var(--line)}
+.track{display:flex;gap:.5rem;width:max-content;animation:slide 60s linear infinite}
+.car{position:relative;padding:.45rem 1.4rem;border:1.5px solid var(--ink);border-radius:5px;font:italic 1.25rem var(--display);white-space:nowrap}
+.car::before,.car::after{content:"";position:absolute;bottom:-.5rem;width:.55rem;height:.55rem;border-radius:50%;background:var(--ink)}
+.car::before{left:18%}.car::after{right:18%}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+@media(max-width:999px){
+  :root{--rail:0px}
+  .shell{display:block}
+  .rail{height:auto;flex-direction:row;align-items:center;gap:var(--s2);padding:.6rem var(--pad);border-right:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px)}
+  .wing,.prog{display:none}.rail nav{order:3;flex:1;overflow-x:auto}.rail ul{display:flex;gap:1rem;white-space:nowrap}
+  .rail ul a{border-left:0;border-bottom:2px solid transparent;padding:.2rem 0}.rail ul a[aria-current]{border-color:var(--sea);padding-left:0}
+  .rail-foot{margin:0;order:2}
+  .how ol{grid-template-columns:1fr}.college{grid-template-columns:1fr}.now{right:.5rem}
+}

@@ -1,7 +1,7 @@
 /* Edit this file to update the site. Everything marked PLACEHOLDER is sample text to replace. */
 window.SITE = {
   name: "KK",
-  tagline: "First-year Computer Science student at Downing College, Cambridge.",
+  tagline: "Hello, I am KK. I study Computer Science at Downing College, Cambridge, and I like technology that is simple, kind and honest about what it does.",
   bio: "I care about technology that treats people well. I am still working out which part of computing is mine, and right now I keep circling hardware, graphics and interface design. Outside the lab I dance, watch far too many films, play games and follow sport.",
   email: "you@example.com", /* PLACEHOLDER */
   links: [
@@ -25,6 +25,13 @@ window.SITE = {
     { k: "Building", v: "This website" },
     { k: "Tinkering with", v: "PLACEHOLDER: a microcontroller and some LEDs" },
     { k: "Watching", v: "PLACEHOLDER: a film I will talk about too much" }
+  ],
+  train: ["Ethical tech", "Hardware", "Graphics", "Interfaces", "Ballet", "Film", "Games", "Sport", "Dance"],
+  how: [
+    "Start with the person who will use it, and what they actually need.",
+    "Make a rough version early, then learn from it.",
+    "Keep it small enough to understand all the way down.",
+    "Say plainly what it collects, and collect as little as possible."
   ],
   nowUpdated: "Updated December 2026",
   offIntro: "The parts of my life that are not a problem set.",

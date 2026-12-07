@@ -3,20 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KK | Computer science at Cambridge</title>
-<meta name="description" content="First-year Computer Science student at Cambridge. Ethical, human-centred technology, hardware, graphics and interfaces.">
-<script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<title>KK | Computer science at Downing College, Cambridge</title>
+<meta name="description" content="First-year Computer Science student at Downing College, Cambridge. Ethical, human-centred technology, hardware, graphics and interfaces.">
+<script>try{var d=document.documentElement,t=localStorage.getItem('theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(localStorage.getItem('contrast')==='high')d.dataset.contrast='high'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="curtain" aria-hidden="true"><i></i><i></i><b></b></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a class="mark" href="#top" id="siteName">KK</a>
-  <nav aria-label="Main"><a href="#work">Work and reading</a><a href="#downing">Downing</a><a href="#offstage">Off-stage</a><a href="#positions">Positions</a><a href="#contact">Contact</a></nav>
-  <button class="icon" id="themeBtn" aria-label="Switch between light and dark theme" title="Theme (t)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
-</header>
+<div class="curtain" aria-hidden="true"><i></i><i></i><b></b></div>
+<div class="shell">
+<aside class="rail">
+  <a class="mark" id="siteName" href="#top">KK</a>
+  <div class="wing" aria-hidden="true"><svg id="dancer" viewBox="0 0 240 290"></svg><p class="move" id="posNote"></p></div>
+  <nav aria-label="Main"><ul id="spy">
+    <li><a href="#top" data-s="top">Intro</a></li><li><a href="#work" data-s="work">Work and reading</a></li><li><a href="#downing" data-s="downing">Downing</a></li><li><a href="#offstage" data-s="offstage">Off-stage</a></li><li><a href="#contact" data-s="contact">Contact</a></li>
+  </ul></nav>
+  <div class="rail-foot">
+    <button class="icon" id="themeBtn" aria-label="Switch between light and dark theme" title="Theme (t)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+    <button class="txt" id="contrastBtn" aria-pressed="false">Contrast</button>
+    <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  </div>
+</aside>
 
+<div class="page">
 <main id="main">
 <section class="intro" id="top">
   <h1 class="name" aria-label="KK"><span>K</span><span>K</span></h1>
@@ -26,6 +35,7 @@
     <p class="hint">Press <kbd>?</kbd> for keyboard shortcuts.</p>
   </div>
 </section>
+<div class="train" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <section id="work" class="work" aria-labelledby="workH">
   <div class="col-head" data-rise>
@@ -33,10 +43,21 @@
     <p>Things I have built, and papers and books I keep returning to.</p>
     <div class="filters" role="group" aria-label="Filter list"></div>
   </div>
-  <ul class="cast" id="cast"></ul>
+  <div class="work-main">
+    <ul class="cast" id="cast"></ul>
+    <div class="how" data-rise><h3>How I like to build</h3><ol id="how"></ol></div>
+  </div>
 </section>
 
+<div class="bin" aria-hidden="true"><span id="bin"></span></div>
+
 <section id="downing" class="college" aria-labelledby="dowH">
+  <div class="college-text">
+    <h2 id="dowH" data-rise>Downing College</h2>
+    <p data-rise>Downing is where I live and work. It was founded through a bequest from Sir George Downing and received its royal charter on 22 September 1800. William Wilkins designed it in the Greek Revival style, as separate buildings around a wide open lawn instead of the usual enclosed courts.</p>
+    <p data-rise class="motto"><em>Quaerere verum</em>: seek the truth. A good motto for someone who wants technology to be honest with the people who use it.</p>
+    <dl class="mine" data-rise id="mine"></dl>
+  </div>
   <div class="facade-wrap" data-rise>
     <svg class="facade" viewBox="0 0 400 270" aria-hidden="true">
       <polygon class="ped" points="14,74 200,12 386,74"/><text x="200" y="62" text-anchor="middle" class="yr">1800</text>
@@ -44,13 +65,7 @@
       <g id="cols"></g>
       <rect class="ped" x="8" y="226" width="384" height="10"/><rect class="ped" x="0" y="236" width="400" height="10"/><rect class="ped" x="-8" y="246" width="416" height="10"/>
     </svg>
-  </div>
-  <div class="college-text">
-    <h2 id="dowH" data-rise>Downing College</h2>
-    <p data-rise>Downing is where I live and work. It was founded through a bequest from Sir George Downing and received its royal charter on 22 September 1800. William Wilkins designed it in the Greek Revival style, laid out as separate buildings around a wide open lawn instead of the usual enclosed courts.</p>
-    <p data-rise class="motto"><em>Quaerere verum</em>: seek the truth. A good motto for someone who wants technology to be honest with the people who use it.</p>
-    <dl class="mine" data-rise id="mine"></dl>
-    <svg class="arms" viewBox="0 0 60 72" role="img" aria-label="Stylised Downing arms: eight green and silver stripes with a blue border">
+    <svg class="arms" viewBox="0 0 60 72" role="img" aria-label="Stylised arms: green and silver stripes with a blue border">
       <defs><clipPath id="sh"><path d="M6 6h48v32c0 16-12 26-24 30C18 64 6 54 6 38z"/></clipPath></defs>
       <g clip-path="url(#sh)"><rect width="60" height="72" fill="#F3F6F2"/><g fill="#2E7D5B"><rect y="9" width="60" height="8"/><rect y="25" width="60" height="8"/><rect y="41" width="60" height="8"/><rect y="57" width="60" height="8"/></g></g>
       <path d="M6 6h48v32c0 16-12 26-24 30C18 64 6 54 6 38z" fill="none" stroke="#2A5A93" stroke-width="4"/>
@@ -66,16 +81,7 @@
   <dl class="loves" id="loves"></dl>
 </section>
 
-<section id="positions" class="stage" aria-labelledby="posH">
-  <div class="stage-text" data-rise>
-    <h2 id="posH">Five positions</h2>
-    <p>Pick a position, try a move, or let the dancer perform a short waltz through all of them.</p>
-    <div class="pos-btns" id="posBtns" role="group" aria-label="Ballet positions"></div>
-    <div class="moves" id="moves" role="group" aria-label="Moves"></div>
-    <p class="pos-note" id="posNote" aria-live="polite"></p>
-  </div>
-  <svg id="dancer" viewBox="0 0 240 290" role="img" aria-label="Line drawing of a ballet dancer"></svg>
-</section>
+<div class="bin" aria-hidden="true"><span id="bin2"></span></div>
 
 <section id="contact" class="contact" aria-labelledby="conH">
   <h2 id="conH" data-rise>Say hello</h2>
@@ -84,8 +90,9 @@
   <ul class="links" id="links"></ul>
 </section>
 </main>
-
-<footer><p>Written by hand in plain HTML, CSS and JavaScript. No trackers, no cookies. Press <kbd>?</kbd> to find the shortcuts.</p></footer>
+<footer><p>Written by hand in plain HTML, CSS and JavaScript. No trackers, no cookies. <a href="#top">Back to top</a></p></footer>
+</div>
+</div>
 
 <div class="now" id="now">
   <button class="now-tab" id="nowBtn" aria-expanded="false" aria-controls="nowPanel"><span class="pulse" aria-hidden="true"></span>Now <small>(n)</small></button>
@@ -93,11 +100,10 @@
 </div>
 
 <dialog id="help"><form method="dialog"><h2>Shortcuts</h2>
-<dl><dt><kbd>t</kbd></dt><dd>Switch theme</dd><dt><kbd>n</kbd></dt><dd>Open or close Now</dd><dt><kbd>1</kbd> to <kbd>5</kbd></dt><dd>Ballet positions</dd><dt><kbd>p</kbd></dt><dd>Perform</dd><dt><kbd>?</kbd></dt><dd>This list</dd></dl>
+<dl><dt><kbd>t</kbd></dt><dd>Switch theme</dd><dt><kbd>n</kbd></dt><dd>Open or close Now</dd><dt><kbd>?</kbd></dt><dd>This list</dd></dl>
 <p>There are a couple of hidden ones too. One involves a famous video game code, and another involves a ballet term.</p>
 <button>Close</button></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script src="data/content.js"></script>
 <script src="js/ballet.js"></script>
 <script src="js/main.js"></script>
