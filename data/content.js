@@ -1,12 +1,16 @@
 /* Edit this file to update the site. Everything marked PLACEHOLDER is sample text to replace. */
 window.SITE = {
   name: "KK",
-  tagline: "First-year Computer Science student at Cambridge.",
+  tagline: "First-year Computer Science student at Downing College, Cambridge.",
   bio: "I care about technology that treats people well. I am still working out which part of computing is mine, and right now I keep circling hardware, graphics and interface design. Outside the lab I dance, watch far too many films, play games and follow sport.",
   email: "you@example.com", /* PLACEHOLDER */
   links: [
-    { label: "GitHub", url: "https://github.com/kk-cam" },
-    { label: "LinkedIn", url: "" } /* add URL, or delete the line */
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/your-handle" }, /* PLACEHOLDER: use your real profile URL */
+    { label: "GitHub", url: "https://github.com/kk-cam" }
+  ],
+  college: [
+    { k: "My corner", v: "PLACEHOLDER: your staircase, your favourite spot on the lawn." },
+    { k: "On the side", v: "PLACEHOLDER: boat club, a society, college dance or drama." }
   ],
   /* type: "project" or "reading" */
   work: [

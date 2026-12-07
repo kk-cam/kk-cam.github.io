@@ -40,28 +40,42 @@
 
   /* Theme */
   const setTheme = (t) => { root.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} };
-  const flip = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  const flip = () => {
+    const next = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return next();
+    const r = $('#themeBtn').getBoundingClientRect();
+    root.style.setProperty('--vx', r.left + r.width / 2 + 'px'); root.style.setProperty('--vy', r.top + r.height / 2 + 'px');
+    document.startViewTransition(next);
+  };
   $('#themeBtn').addEventListener('click', flip);
 
-  /* Five positions */
-  const P = [
-    { n: 'First position', a: 25, l: 8, t: 'Heels together, toes turned out. Arms rounded and low, as if holding a large ball.' },
-    { n: 'Second position', a: 90, l: 28, t: 'Feet one leg-length apart. Arms open to the sides, softly curved.' },
-    { n: 'Third position', a: [90, 150], l: 6, t: 'One foot in front of the other. One arm out to the side, the other rounded in front.' },
-    { n: 'Fourth position', a: [170, 90], l: 14, t: 'Feet apart front to back. One arm curved overhead, the other out to the side.' },
-    { n: 'Fifth position', a: 165, l: 3, t: 'Feet crossed tightly, heel to toe. Both arms rounded overhead.' }
-  ];
-  const pb = $('#posBtns'), dancer = $('#dancer');
-  P.forEach((p, i) => pb.append(el('button', { type: 'button', 'aria-label': p.n, text: String(i + 1) })));
-  const pose = (i) => {
-    const p = P[i], [aL, aR] = Array.isArray(p.a) ? p.a : [p.a, p.a];
-    $('#aL').style.transform = `rotate(${aL}deg)`; $('#aR').style.transform = `rotate(${-aR}deg)`;
-    $('#lL').style.transform = `rotate(${p.l}deg)`; $('#lR').style.transform = `rotate(${-p.l}deg)`;
-    [...pb.children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
-    $('#posNote').textContent = `${p.n}. ${p.t}`;
+  /* Downing columns */
+  const cols = $('#cols');
+  for (let i = 0; i < 6; i++) {
+    const x = 34 + i * 62, g = el('g', { class: 'col', style: `--i:${i}` });
+    cols.setAttribute('data-n', '6');
+    const sv = (t, a) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) n.setAttribute(k, a[k]); g.append(n); };
+    sv('rect', { class: 'shaft', x: x, y: 108, width: 28, height: 114 });
+    sv('rect', { class: 'shaft', x: x - 6, y: 92, width: 40, height: 16 });
+    [x + 8, x + 14, x + 20].forEach(fx => sv('line', { class: 'flute', x1: fx, y1: 112, x2: fx, y2: 218 }));
+    sv('circle', { class: 'shaft', cx: x - 2, cy: 100, r: 5 }); sv('circle', { class: 'shaft', cx: x + 30, cy: 100, r: 5 });
+    cols.append(g);
+  }
+  S.college.forEach(c => $('#mine').append(el('dt', { text: c.k }), el('dd', { text: c.v })));
+
+  /* Page curtain: closes, jumps, opens. */
+  const cur = $('.curtain'), lab = $('.curtain b');
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let busy = false;
+  const go = (hash) => {
+    const t = document.querySelector(hash); if (!t || busy) return;
+    const jump = () => { root.style.scrollBehavior = 'auto'; t.scrollIntoView(); root.style.scrollBehavior = ''; history.replaceState(null, '', hash); };
+    if (reduce) return jump();
+    busy = true; const h = t.querySelector('h2'); lab.textContent = hash === '#top' ? S.name : (h ? h.textContent : '');
+    cur.classList.add('on', 'shut');
+    setTimeout(() => { jump(); cur.classList.remove('shut'); setTimeout(() => { cur.classList.remove('on'); busy = false; }, 900); }, 1000);
   };
-  pb.addEventListener('click', e => { const i = [...pb.children].indexOf(e.target); if (i > -1) pose(i); });
-  pose(0);
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1) { e.preventDefault(); go(a.getAttribute('href')); } });
 
   /* Spotlight and keys */
   const spot = (on) => { document.body.classList.toggle('spot', on); if (on) toast('House lights down. Press Esc or enter the code again to bring them up.'); };
@@ -75,11 +89,10 @@
     if (kp === konami.length) { kp = 0; spot(!document.body.classList.contains('spot')); return; }
     if (k === 'Escape') spot(false);
     typed = (typed + k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')).slice(-4);
-    if (typed === 'plie') { dancer.classList.remove('plie'); void dancer.getBoundingClientRect(); dancer.classList.add('plie'); toast('Plié. Knees over toes, back long.'); location.hash = '#positions'; }
+    if (typed === 'plie') { toast('Plié. Taking you to the studio.'); go('#positions'); setTimeout(() => window.Ballet && Ballet.play('plie'), 2200); }
     if (k === 't') flip();
     else if (k === 'n') toggleNow();
     else if (k === '?') $('#help').showModal();
-    else if (/^[1-5]$/.test(k)) pose(+k - 1);
   });
 
   /* Curtain-rise reveal */
